@@ -8,6 +8,7 @@ const {
 } = require("../database");
 
 const matchStore = require("../utils/matchStore");
+const { handleCupInteraction } = require("../cup/discord");
 
 const {
   buildLiveEmbed
@@ -78,6 +79,8 @@ function buildHistoryEmbed(matches) {
 }
 
 async function onInteractionCreate(interaction, lastMatch) {
+  if (await handleCupInteraction(interaction)) return;
+
   if (!interaction.isChatInputCommand()) {
     return;
   }
