@@ -4,6 +4,8 @@ const {
   SlashCommandBuilder
 } = require("discord.js");
 
+const { cupCommand } = require("../cup/commands");
+
 const TOKEN = process.env.DISCORD_TOKEN;
 const CLIENT_ID = process.env.DISCORD_CLIENT_ID;
 const GUILD_ID = process.env.DISCORD_GUILD_ID;
@@ -27,7 +29,9 @@ const commands = [
   new SlashCommandBuilder()
     .setName("history")
     .setDescription("Pokazuje 5 ostatnich meczów.")
-    .toJSON()
+    .toJSON(),
+
+  cupCommand()
 ];
 
 async function registerCommands() {
@@ -46,7 +50,7 @@ async function registerCommands() {
   );
 
  console.log(
-  "Komendy /ping, /live, /lastmatch i /history zostały zarejestrowane."
+  "Komendy /ping, /live, /lastmatch, /history i /cup zostały zarejestrowane."
 );
 }
 
